@@ -1,0 +1,1 @@
+Sales(ID, Country*, Year*, Product, Revenue, Quantity)

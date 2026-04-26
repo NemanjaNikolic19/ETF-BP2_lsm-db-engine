@@ -1,0 +1,57 @@
+SQL> SELECT * FROM Sales
+-> Rows (17):
+   ID=1, Serbia, 2023, Phone, 1000, 12
+   ID=2, Serbia, 2024, Laptop, 1500, 15
+   ID=3, Germany, 2023, Phone, 2000, 20
+   ID=4, Germany, 2024, Tablet, 2500, 25
+   ID=5, USA, 2023, Laptop, 1800, 18
+   ID=6, USA, 2024, Phone, 3000, 30
+   ID=7, Serbia, 2023, Tablet, 1200, 12
+   ID=8, USA, 2024, Laptop, 2700, 27
+   ID=9, USA, 2024, Tablet, 2800, 29
+   ID=10, Germany, 2023, Tires, 2600, 30
+   ID=11, Serbia, 2023, Toys, 1200, 12
+   ID=12, USA, 2024, Chips, 2700, 27
+   ID=13, USA, 2024, Phones, 2800, 29
+   ID=14, Germany, 2023, Chips, 2600, 30
+   ID=15, Brazil, 2023, Chips, 1600, 30
+   ID=16, Brazil, 2024, Toys, 2300, 30
+   ID=17, Brazil, 2025, Tablet, 2800, 30
+
+SQL> SELECT SUM(Revenue) FROM Sales WHERE Country = 'Serbia'
+-> Aggregate: 4900
+
+SQL> SELECT COUNT(*) FROM Sales WHERE Country = 'Germany'
+-> Aggregate: 4
+
+SQL> SELECT AVG(Quantity) FROM Sales WHERE Country = 'USA' AND Year = '2024'
+-> Aggregate: 28.4
+
+SQL> SELECT MIN(Revenue) FROM Sales WHERE Product = 'Tablet'
+-> Aggregate: 1200
+
+SQL> SELECT MAX(Quantity) FROM Sales WHERE Year = '2023' OR Country = 'Brazil'
+-> Aggregate: 30
+
+SQL> -- 1) OR group under an AND
+SELECT COUNT(*) 
+  FROM Sales 
+ WHERE (Country = 'USA' OR Country = 'Germany') 
+   AND Year = '2024'
+-> Aggregate: 0
+
+SQL> -- 2) Nested grouping mixing AND/OR
+SELECT SUM(Revenue) 
+  FROM Sales 
+ WHERE (Country = 'Serbia' AND (Year = '2023' OR Year = '2024')) 
+    OR (Product = 'Tablet' AND Revenue > 2000)
+-> Aggregate: 0
+
+SQL> -- 3) More levels of nesting
+SELECT AVG(Quantity) 
+  FROM Sales 
+ WHERE ((Year = '2023' OR Year = '2024') 
+        AND (Country = 'USA' OR Country = 'Serbia')) 
+   OR (Product = 'Laptop')
+-> Aggregate: 0
+

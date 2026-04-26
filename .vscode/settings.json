@@ -1,0 +1,29 @@
+{
+    "C_Cpp.errorSquiggles": "enabled",
+    "files.associations": {
+        "xstring": "cpp",
+        "iostream": "cpp",
+        "ostream": "cpp",
+        "vector": "cpp",
+        "unordered_map": "cpp",
+        "fstream": "cpp",
+        "utility": "cpp",
+        "filesystem": "cpp",
+        "xutility": "cpp",
+        "xtree": "cpp",
+        "tuple": "cpp",
+        "list": "cpp",
+        "map": "cpp",
+        "xhash": "cpp",
+        "unordered_set": "cpp",
+        "chrono": "cpp",
+        "format": "cpp",
+        "forward_list": "cpp",
+        "initializer_list": "cpp",
+        "type_traits": "cpp",
+        "string": "cpp",
+        "optional": "cpp",
+        "memory": "cpp",
+        "iosfwd": "cpp"
+    }
+}

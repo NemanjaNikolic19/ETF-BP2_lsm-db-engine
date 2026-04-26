@@ -1,0 +1,15 @@
+Brazil,16,I
+Brazil,17,I
+Germany,10,I
+Germany,14,I
+Germany,3,I
+Germany,4,I
+Serbia,1,I
+Serbia,11,I
+Serbia,2,I
+Serbia,7,I
+USA,12,I
+USA,13,I
+USA,5,I
+USA,6,I
+USA,8,I
